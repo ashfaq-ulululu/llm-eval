@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Evaluation Report — offline-tfidf-baseline</title>
+<style>
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    margin: 0; padding: 32px; background: #f8fafc; color: #0f172a;
+  }
+  .container { max-width: 1180px; margin: 0 auto; }
+  h1 { margin-bottom: 4px; }
+  .meta { color: #475569; margin-bottom: 24px; font-size: 14px; }
+  .cards {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 14px; margin-bottom: 28px;
+  }
+  .card {
+    background: #fff; border: 1px solid #e2e8f0; border-radius: 10px;
+    padding: 16px; box-shadow: 0 1px 2px rgba(15,23,42,0.04);
+  }
+  .card-label {
+    font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: #64748b;
+  }
+  .card-val { font-size: 24px; font-weight: 700; margin-top: 6px; color: #0f172a; }
+  .charts {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+    gap: 18px; margin-bottom: 28px;
+  }
+  .chart { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; }
+  .chart img { width: 100%; height: auto; display: block; }
+  table {
+    width: 100%; border-collapse: collapse; background: #fff;
+    border-radius: 10px; overflow: hidden; border: 1px solid #e2e8f0; font-size: 13px;
+  }
+  th, td {
+    padding: 10px 12px; border-bottom: 1px solid #e2e8f0;
+    text-align: left; vertical-align: top;
+  }
+  th { background: #f1f5f9; font-weight: 600; }
+  .note {
+    margin-top: 24px; background: #eff6ff; border-left: 4px solid #2563eb;
+    padding: 14px 16px; border-radius: 6px; font-size: 13px; color: #1e3a8a;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>LLM &amp; RAG Evaluation Report — offline-tfidf-baseline</h1>
+  <div class="meta">
+    Dataset: <strong>sample_qa.json</strong> •
+    Examples: <strong>12</strong> •
+    Top-K: <strong>5</strong> •
+    Generated: 2026-12-18T14:04:04.163423+00:00
+  </div>
+  <div class="cards"><div class="card"><div class="card-label">Hit@1</div><div class="card-val">91.67%</div></div>
+<div class="card"><div class="card-label">Hit@3</div><div class="card-val">100.00%</div></div>
+<div class="card"><div class="card-label">MRR</div><div class="card-val">0.944</div></div>
+<div class="card"><div class="card-label">Rubric Score</div><div class="card-val">87.50%</div></div>
+<div class="card"><div class="card-label">Token F1</div><div class="card-val">0.490</div></div>
+<div class="card"><div class="card-label">Avg Latency</div><div class="card-val">0.0 ms</div></div></div>
+  <div class="charts"><div class="chart"><img src="charts/metrics_overview.png" alt="overview"/></div><div class="chart"><img src="charts/category_breakdown.png" alt="category"/></div><div class="chart"><img src="charts/latency_distribution.png" alt="latency"/></div></div>
+  <h2>Per-Question Breakdown</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th><th>Category</th><th>Question</th>
+        <th>Predicted Answer (snippet)</th><th>Hit@3</th>
+        <th>MRR</th><th>Rubric</th><th>F1</th><th>Latency (ms)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><code>q01</code></td><td>operations</td><td>What monthly uptime does the enterprise SLA guarantee and what is the P1 response time?</td><td>Enterprise Service Level Agreement (SLA): Production clusters guarantee 99.95% monthly uptime. Critical P1 incidents receive a 15-minute ini</td><td>1.00</td><td>1.00</td><td>1.00</td><td>0.56</td><td>0.1</td></tr><tr><td><code>q02</code></td><td>billing</td><td>How long is the money-back guarantee for annual subscriptions?</td><td>Billing and Refund Policy: Annual subscriptions include a 30-day money-back guarantee from the original purchase date. Monthly subscriptions</td><td>1.00</td><td>1.00</td><td>1.00</td><td>0.51</td><td>0.0</td></tr><tr><td><code>q03</code></td><td>architecture</td><td>Which embedding model and vector index type are used in PostgreSQL?</td><td>Vector Storage Architecture: Embeddings are stored in PostgreSQL 16 using the pgvector extension with 384-dimensional float vectors produced</td><td>1.00</td><td>1.00</td><td>1.00</td><td>0.36</td><td>0.0</td></tr><tr><td><code>q04</code></td><td>architecture</td><td>What chunk size and overlap are used when splitting ingested documents?</td><td>Data Privacy and Retention: Customer documents are never used to train foundation models. When a user deletes a document via DELETE /api/v1/</td><td>1.00</td><td>0.33</td><td>0.00</td><td>0.09</td><td>0.0</td></tr><tr><td><code>q05</code></td><td>security</td><td>How are user passwords hashed and how long do JWT access tokens last?</td><td>Passwords are never stored in plaintext and are hashed using bcrypt with a cost factor of 12. Security and Authentication: API access tokens</td><td>1.00</td><td>1.00</td><td>0.50</td><td>0.61</td><td>0.0</td></tr><tr><td><code>q06</code></td><td>operations</td><td>What HTTP status code is returned when a workspace exceeds its API rate limit?</td><td>API Rate Limits: Free tier workspaces are limited to 60 requests per minute and 10 MB maximum file uploads. Exceeding the quota returns HTTP</td><td>1.00</td><td>1.00</td><td>1.00</td><td>0.52</td><td>0.0</td></tr><tr><td><code>q07</code></td><td>operations</td><td>What are the RPO and RTO targets for disaster recovery?</td><td>Disaster Recovery and Backups: Automated encrypted PostgreSQL snapshots run every 6 hours and are replicated across two geographic regions. </td><td>1.00</td><td>1.00</td><td>1.00</td><td>0.53</td><td>0.0</td></tr><tr><td><code>q08</code></td><td>architecture</td><td>Which OpenAI-compatible LLM providers are supported for generation?</td><td>LLM Provider Configuration: The generation service talks to any OpenAI-compatible API endpoint via LLM_BASE_URL, LLM_API_KEY, and LLM_MODEL.</td><td>1.00</td><td>1.00</td><td>1.00</td><td>0.50</td><td>0.0</td></tr><tr><td><code>q09</code></td><td>security</td><td>Are uploaded customer documents used to train foundation models, and what happens on delete?</td><td>Data Privacy and Retention: Customer documents are never used to train foundation models. When a user deletes a document via DELETE /api/v1/</td><td>1.00</td><td>1.00</td><td>1.00</td><td>0.52</td><td>0.0</td></tr><tr><td><code>q10</code></td><td>billing</td><td>How much does the Pro plan cost and how many documents does it support?</td><td>The Pro plan costs $49 per month and supports up to 10,000 documents and priority support. Pricing Tiers: The Starter plan is free for up to</td><td>1.00</td><td>1.00</td><td>1.00</td><td>0.62</td><td>0.0</td></tr><tr><td><code>q11</code></td><td>billing</td><td>What payment terms apply to enterprise invoices?</td><td>Enterprise invoices are issued on Net-30 payment terms. Billing and Refund Policy: Annual subscriptions include a 30-day money-back guarante</td><td>1.00</td><td>1.00</td><td>1.00</td><td>0.53</td><td>0.0</td></tr><tr><td><code>q12</code></td><td>security</td><td>Which transport encryption protocol protects API network traffic?</td><td>Security and Authentication: API access tokens use short-lived JWTs signed with HS256 and expire after 60 minutes. All traffic is encrypted </td><td>1.00</td><td>1.00</td><td>1.00</td><td>0.51</td><td>0.0</td></tr>
+    </tbody>
+  </table>
+  <div class="note">Note on LLM-as-Judge Limitations: Automated LLM grading is useful for rapid iteration on open-ended answers, but suffers from known biases including verbosity bias (favoring longer answers), self-preference bias (favoring outputs from the same model family), sensitivity to rubric wording, and run-to-run non-determinism. Always pair LLM-as-judge scores with deterministic retrieval metrics (Hit@k, MRR), exact/rubric checks, and periodic human audits.</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,50 @@
+{
+  "run_name": "offline-tfidf-baseline",
+  "dataset": "sample_qa.json",
+  "timestamp_utc": "2026-12-18T14:04:04.163423+00:00",
+  "num_examples": 12,
+  "top_k": 5,
+  "used_llm_judge": false,
+  "metrics": {
+    "hit_at_1": 0.9167,
+    "hit_at_3": 1.0,
+    "hit_at_5": 1.0,
+    "mrr": 0.9444,
+    "recall_at_k": 1.0,
+    "exact_match": 0.0,
+    "token_f1": 0.4896,
+    "rubric_score": 0.875,
+    "avg_latency_ms": 0.04,
+    "p95_latency_ms": 0.06
+  },
+  "by_category": {
+    "architecture": {
+      "count": 3,
+      "hit_at_3": 1.0,
+      "mrr": 0.7778,
+      "token_f1": 0.3175,
+      "rubric_score": 0.6667
+    },
+    "billing": {
+      "count": 3,
+      "hit_at_3": 1.0,
+      "mrr": 1.0,
+      "token_f1": 0.5538,
+      "rubric_score": 1.0
+    },
+    "operations": {
+      "count": 3,
+      "hit_at_3": 1.0,
+      "mrr": 1.0,
+      "token_f1": 0.5387,
+      "rubric_score": 1.0
+    },
+    "security": {
+      "count": 3,
+      "hit_at_3": 1.0,
+      "mrr": 1.0,
+      "token_f1": 0.5483,
+      "rubric_score": 0.8333
+    }
+  }
+}

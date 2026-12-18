@@ -1,0 +1,5 @@
+id,category,question,expected_answer,relevant_doc_ids,required_keywords,forbidden_keywords
+q01,operations,"What monthly uptime does the enterprise SLA guarantee and what is the P1 response time?","The enterprise SLA guarantees 99.95% monthly uptime and a 15-minute initial response time for P1 incidents.",doc_sla,"99.95%|15-minute","99.0%|24 hours"
+q02,billing,"How long is the money-back guarantee for annual subscriptions?","Annual subscriptions include a 30-day money-back guarantee from the original purchase date.",doc_refunds,"30-day|annual","no refunds|7-day"
+q03,architecture,"Which embedding model and vector index type are used in PostgreSQL?","It uses sentence-transformers/all-MiniLM-L6-v2 (384 dimensions) stored in pgvector with an HNSW cosine index.",doc_pgvector,"all-MiniLM-L6-v2|HNSW|pgvector","1536|Pinecone"
+q04,security,"How are user passwords hashed and how long do JWT access tokens last?","Passwords are hashed with bcrypt (cost factor 12) and JWT access tokens expire after 60 minutes.",doc_auth,"bcrypt|60 minutes","MD5|plaintext"
